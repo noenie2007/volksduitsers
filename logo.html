@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <title>Logo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<nav class="topbar">
+  <div class="nav-left">
+  <a href="index.html" class="logo">
+  <img src="assets/doorzichtig.png" >
+</a>
+  </div>
+</nav>
+
+<body>
+
+    <header>
+        <h1>Logo</h1>
+        <p>Uitleg keuze van het logo </p>
+    </header>
+
+    <main style="max-width: 800px; margin: auto; padding: 20px; background: white;">
+
+        <h2>Uitleg van het logo</h2>
+        <p>
+<figure class="afbeelding-rechts">
+    <img src="assets/nieuwste favicon.png"
+         alt="Logo"
+         onclick="openLightbox(this)"
+        style="width:150px; height:auto;">
+    <figcaption>
+      Logo voor volksduitsers.nl
+    </figcaption>
+</figure>
+    Het logo zelf symboliseert niets bijzonders, maar het komt van een boek geschreven door de oudvader (6 generaties terug) van de maker van deze website die zelf een Duitser was.
+    Deze man genaamd A.F.W. Hanewacker heeft voor eigen kring een autobiografie geschreven en op de
+    voorkant van het boekje stond dit logo. Deze A.F.W. Hanewacker was gehuwd met een vrouw afkomstig uit het huidige Polen,
+    om precies te zijn in het platteland in de omgeving van de stad Posen (Poznan), ze was dus een Volksduitser. Voor mij
+    persoonlijk is dit dus de meest directe connectie met een Volksduitser. Het leek me leuk om een mooi logo te hebben voor
+    de website, maar het moest ook tegelijkertijd iets persoonlijks zijn, dit logo dekt beide.
+    </p>
+</main>
+
+<footer>
+    <p><a href="index.html">← Terug naar menu</a></p>
+</footer>
+
+<div id="lightbox">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img id="lightbox-img" alt="">
+        <div id="lightbox-caption"></div>
+        <div class="loupe" id="loupe"></div>
+    </div>
+</div>
+
+<script src="js/highlight.js"></script>
+<script src="js/script.js"></script>
+<script src="js/lightbox.js"></script>
+
+</body>
+</html>
