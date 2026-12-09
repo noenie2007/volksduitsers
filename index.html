@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <title>Volksduitsers in Europa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- MOBIEL TOPBAR -->
+<header class="topbar mobile-topbar">
+  <!-- Hamburger menu -->
+  <div class="hamburger">&#9776;</div>
+
+  <!-- Logo -->
+  <a href="logo.html" class="logo">
+    <img src="assets/doorzichtig.png" alt="Logo">
+  </a>
+
+  <!-- Zoekbalk -->
+    <form action="zoeken.html" method="get">
+      <input type="text" name="q" placeholder="Zoek op deze site..." required>
+    </form>
+
+  <!-- Mobiele nav, verschijnt bij klik -->
+  <nav class="mobile-nav">
+    <a href="voorwoord.html">Voorwoord</a>
+    <a href="profielwerkstuk.html">Profielwerkstuk</a>
+    <a href="bronnen.html">Bronnen</a>
+  </nav>
+</header>
+
+<!-- DESKTOP TOPBAR -->
+<nav class="topbar desktop-topbar">
+  <div class="nav-left">
+    <a href="logo.html" class="logo">
+      <img src="assets/doorzichtig.png" alt="Logo">
+    </a>
+
+    <a href="voorwoord.html">Voorwoord</a>
+    <a href="profielwerkstuk.html">Profielwerkstuk</a>
+    <a href="#kaart">Kaart</a>
+    <a href="bronnen.html">Bronnen</a>
+  </div>
+
+  <div class="nav-right">
+    <form action="zoeken.html" method="get">
+      <input type="text" name="q" placeholder="Zoek op deze site..." required>
+    </form>
+  </div>
+</nav>
+
+</nav>
+
+<!-- =====================
+     PAGINA-INHOUD
+     ===================== -->
+<main>
+
+  <!-- TITEL -->
+  <header>
+    <h1>Volksduitsers in Europa</h1>
+    <p>Klik op een <span class="tooltip" data-info="Kies uit de acht gebieden: Balticum, Elzas-Lotharingen (noordoost Frankrijk), Hongarije, Joegoslavië, Polen, Roemenië, Rusland of Sudetenland (Tsjechië)"> gebied </span> om de geschiedenis van de <span class="tooltip" data-info="Volksduitsers waren etnische Duitsers die buiten Duitsland woonden, vooral in Oost- en Midden-Europa."> Volksduitsers </span> daar te bekijken </p>
+  </header>
+
+  <!-- KAART -->
+  <div id="kaart"></div>
+  <section>
+    <div class="map-container">
+      <img src="assets/Distribution_of_Races_on_the_Balkans_in_1922_Hammond.png"
+           alt="Kaart van etnische verdeling op de Balkan in 1922"
+           class="map">
+
+      <!-- Klikbare regio's -->
+      <a href="balticum.html" class="region balticum" title="Baltische staten"></a>
+      <a href="polen.html" class="region poland" title="Polen"></a>
+      <a href="sudetenland.html" class="region sudetenland" title="Sudetenland"></a>
+      <a href="joegoslavie.html" class="region yugoslavia" title="Joegoslavië"></a>
+      <a href="hongarije.html" class="region hungary" title="Hongarije"></a>
+      <a href="roemenie.html" class="region romania" title="Roemenië"></a>
+      <a href="rusland.html" class="region russia" title="Rusland"></a>
+      <a href="overig.html" class="region rest" title="Overig"></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================
+     FOOTER
+     ===================== -->
+<footer>
+  <p>Profielwerkstuk – geschiedenis</p>
+</footer>
+
+<script src="js/region-hint.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
