@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="nl-NL">
+
+    <head>
+
+        <title>Placeholder &ndash; Antagonist</title>
+
+        <link rel="icon" href="https://www.antagonist.nl/favicon.ico">
+        <link rel="stylesheet" href="https://www.antagonist.nl/static/css/bootstrap/bootstrap-4.3.1.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+
+        <script src="https://www.antagonist.nl/static/js/jquery/jquery-3.4.1.min.js"></script>
+        <script>function add_letter(letter) {
+    if (letter === undefined) {
+        var current = $('#domain').attr('placeholder');
+        $('#domain').attr('placeholder', current.substring(0, current.length -1));
+        return;
+    };
+    $('#domain').attr('placeholder', $('#domain').attr('placeholder') + letter);
+};
+
+function advance_slider(backwards) {
+    if (backwards === true) {
+        if (window.slider > 0) {
+            window.slider = window.slider - 1;
+            $('#slider').prepend($('#slider a').last());
+        };
+    } else {
+        if (window.slider < $('#slider > a').length - 3) {
+            window.slider = window.slider + 1;
+            $('#slider').append($('#slider a').first());
+        };
+    };
+    $('.ap-chevron').removeClass('ap-chevron-disabled')
+    if (window.slider === 0) {
+        $('.ap-chevron').first().addClass('ap-chevron-disabled');
+    };
+    if (window.slider === $('#slider > a').length - 3) {
+        $('.ap-chevron').last().addClass('ap-chevron-disabled');
+    };
+};
+
+$(function() {
+
+    // GET & FILL THE DOMAIN
+
+    var d = document.location.hostname;
+    if (d === '') {
+        d = 'voorbeeld.nl';
+    };
+    var domain = d;
+
+    $('#fill_domain').html(domain);
+
+    // FILL TLD
+
+    $('#tld').html(('.' + domain.split('.')[domain.split('.').length - 1] + '-').toUpperCase())
+
+    // LETTER ANIMATION
+
+    var letters = [
+        'V', 'u', 'l', ' ', 'e', 'e', 'n', ' ', 'd', 'o', 'm', 'i', 'j', 'n' , ' ', 'i',
+        undefined, undefined, undefined, undefined, undefined,
+        'e', 'i', 'n', ' ', 'i', 'n', '.', '.', '.'
+    ]
+
+    var timing = 100;
+    $('#domain').attr('placeholder', '');
+    letters.forEach((v, i) => {
+        setTimeout(function() {
+            add_letter(v);
+        }, i * timing);
+    });
+
+    // SLIDER FUNCTIONALITY
+
+    window.slider = 0;
+    $('#left').click(function() { advance_slider(true) });
+    $('#right').click(function() { advance_slider(false) });
+
+    // FOLD DOWN ON PORTRAIT
+
+    $('#foldout').click(function() {
+        if ($('#foldout').is('.ap-inverted-foldout')) {
+            $('#slider').addClass('ap-slider-summary');
+            $('#foldout').removeClass('ap-inverted-foldout');
+        } else {
+            $('#slider').removeClass('ap-slider-summary');
+            $('#foldout').addClass('ap-inverted-foldout');
+        }
+    });
+
+});
+</script>
+
+        <style>:root {
+    --pink: #e00085;
+    --pink-light: #f033a3;
+    --blue-light: #d8e2ff;
+    --blue-medium: #335ca8;
+    --blue-dark: #173973;
+    --surface-light: #fff;
+    --surface-dim: #edebf6;
+    --placeholder: #717074;
+    --text-dark: #1b1b1f;
+    --text-light: #fff;
+}
+</style>
+        <style>.ap-btn {
+    background-color: var(--surface-light);
+    display: inline-block;
+    height: 3.5rem;
+    border-radius: 5px;
+    width: 30%;
+    margin-left: 2.25%;
+    transition-property: background-color;
+    transition-duration: .2s;
+}
+
+.ap-btn:hover {
+    background-color: var(--surface-dim);
+}
+
+.ap-btn p {
+    color: var(--text-dark);
+    display: inline;
+    line-height: 3.5rem;
+}
+
+.ap-btn img {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: .375rem;
+    margin-top: .2rem;
+    border-radius: 100%;
+    padding: 3px;
+}
+
+hr {
+    border-top: solid 2px var(--pink);
+}
+
+.ap-slider {
+    overflow: hidden;
+}
+
+.ap-chevron {
+    height: 3.5rem;
+    width: 3.5rem;
+    border-radius: 100%;
+    background-color: var(--surface-light);
+    cursor: pointer;
+    padding: 1rem;
+    transition-property: opacity, background-color;
+    transition-duration: 0.5s;
+}
+
+.ap-chevron:hover {
+    background-color: var(--surface-dim);
+}
+
+.ap-chevron-disabled {
+    cursor: default;
+    opacity: 0.2;
+}
+
+.ap-foldout {
+    height: 3.5rem;
+    width: 3.5rem;
+    border-radius: 100%;
+    background-color: var(--surface-light);
+    cursor: pointer;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    display: block;
+    padding: 1rem;
+}
+
+#left {
+    float: right;
+}
+
+.ap-logo {
+    width: 200px;
+    height: 47px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+
+.ap-arrow {
+    margin-left: 50%;
+    transform: translateX(-50%);
+    width: 5rem;
+    height: 5rem;
+}
+
+.ap-inverted-arrow {
+    transform: scaleX(-1) translateX(50%);
+}
+
+.ap-inverted-foldout {
+    transform: rotate(180deg) translateX(50%);
+}
+
+.ap-ls-hide {
+    color: inherit;
+}
+
+@media (min-height: 70rem) {
+
+    .ap-vertical {
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+    }
+
+}
+
+@media (max-height: 50rem) {
+
+    .ap-vertical-max {
+        display: none;
+    }
+
+}
+
+@media (orientation: portrait) {
+
+    .ap-btn {
+        width: 70%;
+        margin-left: 15%;
+        margin-bottom: 2rem;
+    }
+
+    .ap-chevron {
+        display: none;
+    }
+
+    .ap-slider-summary a:nth-child(n+4) {
+        display: none;
+    }
+
+    .ap-slider {
+        flex-flow: column;
+    }
+
+    hr {
+        margin-bottom: 4rem;
+    }
+
+}
+
+@media (orientation: landscape) {
+
+    .ap-slider a:nth-of-type(1n+4) {
+        display: none;
+    }
+
+    .ap-ls-hide {
+        display: none;
+    }
+
+    hr {
+        margin-bottom: 4rem;
+    }
+
+}
+
+@media (min-width: 1200px) {
+
+    .ap-slider {
+        display: flex;
+        justify-content: center;
+    }
+
+}
+
+@media (min-width: 992px) {
+
+    .ap-slider {
+        display: flex;
+        justify-content: center;
+    }
+
+}
+</style>
+        <style>* {
+    font-family: "Open Sans", sans-serif;
+    color: var(--text-light);
+}
+
+body {
+    background-color: var(--blue-dark);
+    background-image: url("data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22b%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%223840.0002%22%20height%3D%221920.0001%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%20viewBox%3D%220%200%203840.0002%201920.0001%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22d%22%20cx%3D%22396.0001%22%20cy%3D%221769.0001%22%20fx%3D%22396.0001%22%20fy%3D%221769.0001%22%20r%3D%22514%22%20gradientTransform%3D%22translate%28-.0006%209840.0007%29%20scale%284.8%20-4.8%29%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23173973%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23173973%22/%3E%3C/radialGradient%3E%3CclipPath%20id%3D%22e%22%3E%3Crect%20width%3D%223840.0002%22%20height%3D%221920.0001%22%20fill%3D%22none%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20id%3D%22c%22%3E%3Crect%20width%3D%223840.0002%22%20height%3D%221920.0001%22%20fill%3D%22%23173973%22/%3E%3Crect%20width%3D%223840.0002%22%20height%3D%221920.0001%22%20fill%3D%22url%28%23d%29%22/%3E%3Cg%20clip-path%3D%22url%28%23e%29%22%3E%3Ccircle%20cx%3D%221284.0001%22%20cy%3D%22292.8%22%20r%3D%221440.0001%22%20fill%3D%22rgba%2851%2C92%2C168%2C.25%29%22%20opacity%3D%22.30%22/%3E%3Ccircle%20cx%3D%222556.0001%22%20cy%3D%22292.8%22%20r%3D%221440.0001%22%20fill%3D%22rgba%2851%2C92%2C168%2C.25%29%22%20opacity%3D%22.30%22/%3E%3Ccircle%20cx%3D%221920.0001%22%20cy%3D%22144%22%20r%3D%221440.0001%22%20fill%3D%22rgba%2851%2C92%2C168%2C.25%29%22%20opacity%3D%22.30%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-attachment: fixed;
+    background-size: cover;
+    background-position-x: center;
+}
+
+html,
+body,
+div {
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    text-align: center;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 35px;
+}
+
+h2 {
+    font-weight: 400;
+}
+
+h2,
+input[type="text"] {
+    font-size: 21px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--blue-light);
+}
+
+p {
+    font-weight: 600;
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+a,
+a:hover,
+a:visited {
+    text-decoration: none;
+    color: inherit;
+}
+
+::placeholder {
+    color: var(--placeholder);
+}
+
+span {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+form {
+    display: inline-block;
+    background-color: var(--surface-light);
+    border-style: solid;
+    border-width: 0;
+    display: inline-block;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    height: 4rem;
+    overflow: hidden;
+    border-radius: 5px;
+    width: 70%
+}
+
+input[type="text"] {
+    border: none;
+    color: var(--text-dark);
+    font-weight: 400;
+    margin: 0;
+    outline: none;
+    background: transparent;
+    line-height: 4rem;
+    padding-left: 1.25rem;
+    width: calc(100% - 10rem);
+}
+
+input[type="submit"] {
+    border-width: 3px;
+    border-color: transparent;
+    border-style: solid;
+    border-radius: 5px;
+    height: 3rem;
+    width: 9rem;
+    margin: .5rem;
+    padding: .5rem;
+    outline: none;
+    float: right;
+    background-image: url("data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22b%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cg%20id%3D%22g%22%3E%3Cg%20id%3D%22h%22%3E%3Cg%20id%3D%22i%22%3E%3Cg%20id%3D%22j%22%3E%3Cg%20id%3D%22k%22%3E%3Cpolygon%20id%3D%22l%22%20points%3D%22162.1232%20180.1701%20180.3294%20162.1993%20257.7057%20238.5752%20239.4995%20256.546%20162.1232%20180.1701%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Cellipse%20id%3D%22m%22%20cx%3D%22102.9907%22%20cy%3D%22103.9038%22%20rx%3D%22102.9907%22%20ry%3D%22101.6592%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3Cellipse%20id%3D%22n%22%20cx%3D%22102.9907%22%20cy%3D%22103.9038%22%20rx%3D%2283.6799%22%20ry%3D%2282.5981%22%20fill%3D%22%23e00085%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22o%22%20d%3D%22m147.4054%2C67.0523c-10.9428-12.7074-27.0351-20.3318-44.4147-20.3318s-33.472%2C7.6244-44.4147%2C20.3318c-2.5747%2C2.5415-1.9311%2C6.9891.6437%2C8.8952%2C2.5747%2C2.5415%2C7.0806%2C1.9061%2C9.0117-.6354%2C9.0117-10.1659%2C21.2418-15.8842%2C34.7593-15.8842s25.7477%2C5.7183%2C34.7593%2C15.8842c1.2874%2C1.2707%2C3.2185%2C2.5415%2C5.1496%2C2.5415%2C1.2874%2C0%2C3.2185-.6354%2C3.8621-1.2707%2C2.5748-2.5415%2C2.5748-6.9891.6437-9.5305Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-origin: content-box;
+    background-repeat: no-repeat;
+    background-color: var(--pink);
+    background-position: top right;
+    text-align: left;
+    padding-left: 1.5rem;
+    transition: background-color .2s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: var(--pink-light);
+}
+
+@media (orientation: portrait) {
+
+    input[type="submit"] {
+        width: 3rem;
+        color: transparent;
+        padding-left: .5rem;
+    }
+
+    input[type="text"] {
+        width: calc(100% - 4rem);
+    }
+
+    form {
+        width: 90%;
+    }
+
+}
+</style>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://*.antagonist.nl; style-src 'self' https://fonts.googleapis.com https://*.antagonist.nl 'sha256-066ff30f4db0635e0c819f94ba3e7fb8bd1dda5a22513853198894cd6b0d4194' 'sha256-37ebc4f1066efe0370fc69a8695d3afc92c25ac774b658374ff778bff8ca7d4d' 'sha256-8ed026f01ffa0ee95c481d59c874316e828db5f32684cab925d68967590f5393'; script-src 'self' https://*.antagonist.nl 'sha256-42cd3eeedffcabcfaa41677bc1f3c4e7d1fc25eaf9cae73a6f82b6d6cbc3df3e'; font-src *;">
+        <meta name="referrer" content="no-referrer">
+        <meta name="theme-color" content="#173973">
+        <meta name="msapplication-navbutton-color" content="#173973">
+        <meta name="apple-mobile-web-app-status-bar-style" content="#173973">
+
+    </head>
+
+    <body>
+        <div class="container">
+
+            <div class="row py-5">
+                <div class="col-12">
+                    <a href="https://www.antagonist.nl/" title="Website van Antagonist" target="_blank">
+                        <img class="ap-logo" src="https://www.antagonist.nl/static/images/logo-180.png" title="Antagonist-logo" alt="Antagonist-logo">
+                    </a>
+                </div>
+            </div>
+
+            <div class="row pb-5">
+                <div class="col-12">
+                    <h1 class="pb-3 pb-lg-1">
+                        Online succes begint met een goed
+                        <span id="tld"></span>domein!
+                    </h1>
+                    <h2>
+                        <span id="fill_domain">Deze domeinnaam</span>
+                        is al gereserveerd voor een klant van Antagonist
+                    </h2>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="row ap-vertical">
+                <div class="col-12">
+                    <h3>Check snel of een ander domein vrij is...</h3>
+                    <img class="ap-arrow ap-vertical-max" src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22b%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%223.607%22%20height%3D%225.6412%22%20viewBox%3D%220%200%203.607%205.6412%22%3E%3Cg%20id%3D%22c%22%3E%3Cpath%20d%3D%22m.1606%2C2.6528c.1781.2374.4578.3771.7071.5263.2784.1667.5587.3348.8129.5373.4056.3231.692.7233.8344%2C1.2018-.0598-.0864-.1158-.1759-.1908-.2498-.0865-.0852-.2477.0266-.1755.1336.1592.2361.2917.4723.384.7425.0499.1462.2533.1205.2649-.0342.025-.3316.1188-.653.2485-.9585.0782-.1843-.1837-.2951-.2567-.1045-.0385.1006-.0643.2042-.0941.307-.0827-.3108-.2556-.6016-.468-.8439-.4271-.4874-1.0063-.7854-1.542-1.1325-.242-.1568-.5442-.4312-.3733-.7466.1418-.2616.4677-.4236.7364-.5179.5929-.2082%2C1.2349-.1734%2C1.8345-.3516.2882-.0856.6071-.2417.6987-.5532.0685-.2328-.0005-.5005-.2348-.6031-.0594-.026-.1363.0509-.0761.0999.2644.215.0705.5617-.1715.6905-.2726.1451-.6114.1718-.9125.2148-.5628.0804-1.1543.1342-1.6473.445-.2139.1347-.4324.3203-.5119.5688-.0699.2186-.0012.4498.1329.6285Z%22%20fill%3D%22%23d8e2ff%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/svg%3E" alt="Neerwaarste pijl">
+                </div>
+            </div>
+
+            <div class="row py-5">
+                <div class="col-12">
+                    <form action="https://mijn.antagonist.nl/bestellen/domein">
+                        <input type="text" name="domain" id="domain">
+                        <input type="submit" value="Check">
+                    </form>
+                </div>
+            </div>
+
+            <div class="row ap-vertical">
+                <div class="col-12">
+                    <h3>Of ga aan de slag als het van jou is!</h3>
+                    <img class="ap-arrow ap-inverted-arrow ap-vertical-max" src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22b%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%223.607%22%20height%3D%225.6412%22%20viewBox%3D%220%200%203.607%205.6412%22%3E%3Cg%20id%3D%22c%22%3E%3Cpath%20d%3D%22m.1606%2C2.6528c.1781.2374.4578.3771.7071.5263.2784.1667.5587.3348.8129.5373.4056.3231.692.7233.8344%2C1.2018-.0598-.0864-.1158-.1759-.1908-.2498-.0865-.0852-.2477.0266-.1755.1336.1592.2361.2917.4723.384.7425.0499.1462.2533.1205.2649-.0342.025-.3316.1188-.653.2485-.9585.0782-.1843-.1837-.2951-.2567-.1045-.0385.1006-.0643.2042-.0941.307-.0827-.3108-.2556-.6016-.468-.8439-.4271-.4874-1.0063-.7854-1.542-1.1325-.242-.1568-.5442-.4312-.3733-.7466.1418-.2616.4677-.4236.7364-.5179.5929-.2082%2C1.2349-.1734%2C1.8345-.3516.2882-.0856.6071-.2417.6987-.5532.0685-.2328-.0005-.5005-.2348-.6031-.0594-.026-.1363.0509-.0761.0999.2644.215.0705.5617-.1715.6905-.2726.1451-.6114.1718-.9125.2148-.5628.0804-1.1543.1342-1.6473.445-.2139.1347-.4324.3203-.5119.5688-.0699.2186-.0012.4498.1329.6285Z%22%20fill%3D%22%23d8e2ff%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/svg%3E" alt="Neerwaarste pijl">
+                </div>
+            </div>
+
+            <div class="row pt-5 pb-lg-5">
+                <div class="col-xl-2 col-1 d-none d-lg-block">
+                    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cpath%20d%3D%22m35.9754%2C123.1497L153.1352%2C7.529c10.1745-10.0395%2C27.2385-10.0395%2C37.413%2C0%2C10.5007%2C10.3635%2C10.5007%2C26.8807%2C0%2C37.2442l-98.1247%2C96.8378%2C98.1248%2C96.8355c10.5007%2C10.3635%2C10.5007%2C26.8807%2C0%2C37.2443-5.2515%2C5.1818-12.1433%2C7.7738-18.7065%2C7.7738s-13.455-2.592-18.7065-7.7738l-117.1575-115.6208c-10.1745-10.0395-10.1745-26.8807%2C0-36.9203h-.0023Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/svg%3E" class="ap-chevron ap-chevron-disabled" id="left">
+                </div>
+                <div class="col-lg-10 col-xl-8 col-12 ap-slider ap-slider-summary" id="slider">
+                    <a href="https://www.antagonist.nl/wordpress/wordpress-installeren" class="ap-btn" title="WordPress installeren" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22b%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cg%20id%3D%22g%22%3E%3Cg%20id%3D%22h%22%3E%3Cg%20id%3D%22i%22%3E%3Ccircle%20id%3D%22j%22%20cx%3D%22141.7323%22%20cy%3D%22141.7323%22%20r%3D%22141.7323%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22k%22%20d%3D%22m28.3464%2C141.7323c0%2C44.6457%2C26.2205%2C83.622%2C63.7795%2C102.0473L38.2677%2C95.6693c-6.378%2C14.1732-9.9213%2C29.7638-9.9213%2C46.063Zm189.9213-5.6693c0-14.1732-7.7953-24.0945-12.0472-31.1811-5.6693-9.2126-11.3386-17.0079-11.3386-26.9291%2C0-10.6299%2C10.6299-19.8425%2C21.2599-19.8425h1.4173c-19.1339-18.4252-46.063-29.7638-75.8268-29.7638-38.2677%2C0-72.2835%2C19.1339-92.8346%2C47.4803%2C1.4173.7087%2C2.126%2C0%2C4.252%2C0%2C12.0472%2C0%2C30.4724-1.4173%2C30.4724-1.4173%2C6.378-.7087%2C7.0866%2C8.5039.7087%2C9.2126%2C0%2C0-6.378.7087-12.7559%2C1.4173l41.811%2C126.1417%2C24.8031-74.4094-18.4252-51.0236c-6.378%2C0-12.0472-1.4173-12.0472-1.4173-6.378-.7087-5.6693-9.9213.7087-9.2126%2C0%2C0%2C18.4252%2C1.4173%2C29.7638%2C1.4173%2C12.0472%2C0%2C30.4724-1.4173%2C30.4724-1.4173%2C6.378-.7087%2C7.0866%2C8.5039.7087%2C9.2126%2C0%2C0-6.378.7087-12.7559%2C1.4173l41.811%2C124.7244%2C11.3386-37.5591c5.6693-14.8819%2C8.5039-26.9291%2C8.5039-36.8504Zm-74.4094%2C15.5906l-34.0157%2C99.2126c9.9213%2C2.8347%2C21.2598%2C4.9606%2C31.8898%2C4.9606%2C13.4646%2C0%2C25.5118-2.126%2C37.5591-6.378%2C0-.7087-.7087-.7087-.7087-1.4173l-34.7244-96.3779Zm97.0866-64.4882c.7087%2C3.5433.7087%2C7.7953.7087%2C11.3386%2C0%2C11.3386-2.126%2C24.8031-8.5039%2C40.3937l-34.7244%2C100.6299c34.0157-19.8425%2C56.6929-55.9842%2C56.6929-97.7953%2C0-19.8425-4.9606-38.2677-14.1732-54.5669Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22l%22%20d%3D%22m0%2C141.7323C0%2C219.6851%2C63.7795%2C283.4646%2C141.7323%2C283.4646s141.7323-63.7795%2C141.7323-141.7323S219.685%2C0%2C141.7323%2C0%2C0%2C63.7796%2C0%2C141.7323Zm14.1732%2C0c0-70.1575%2C57.4016-127.5591%2C127.5591-127.5591s127.5591%2C57.4016%2C127.5591%2C127.5591-57.4016%2C127.5591-127.5591%2C127.5591S14.1732%2C211.8898%2C14.1732%2C141.7323Z%22%20fill%3D%22rgba%2851%2C92%2C168%2C0%29%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="WordPress installeren" alt="WordPress-logo">
+    <p>WordPress<span class="ap-ls-hide"> installeren</span></p>
+</a>
+<a href="https://help.antagonist.nl/hc/nl/articles/8523943567505-Hoe-kan-ik-een-e-mailaccount-aanmaken-en-beheren-" class="ap-btn" title="E-mailadressen aan maken voor je domein" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20id%3D%22b%22%3E%3Cg%20id%3D%22c%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2220%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20d%3D%22m30.1%2C11H9.9c-1.6016%2C0-2.9%2C1.2984-2.9%2C2.9v12.2c0%2C1.6016%2C1.2984%2C2.9%2C2.9%2C2.9h20.2c1.6016%2C0%2C2.9-1.2984%2C2.9-2.9v-12.2c0-1.6016-1.2984-2.9-2.9-2.9Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Cpath%20d%3D%22m7.8%2C11.9c-.5047.5044-.7919%2C1.1865-.8%2C1.9l13%2C9.2%2C13-9.2c-.0081-.7135-.2953-1.3956-.8-1.9l-12.2%2C8.7L7.8%2C11.9Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="E-mailadressen aanmaken" alt="Cirkel met een envelop">
+    <p>E-mail aanmaken</p>
+</a>
+<a href="https://help.antagonist.nl/hc/nl/articles/8522004363921-Compleet-stappenplan-voor-inloggen" class="ap-btn" title="Compleet stappenplan voor inloggen" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22b%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cg%20id%3D%22g%22%3E%3Ccircle%20id%3D%22h%22%20cx%3D%22141.73%22%20cy%3D%22141.734%22%20r%3D%22141.7333%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cg%20id%3D%22i%22%3E%3Cpath%20id%3D%22j%22%20d%3D%22m187.5642%2C88.249c0%2C25.3851-21.1542%2C45.8342-46.5393%2C45.8342-23.9748%2C0-45.129-21.1542-45.129-45.129%2C0-25.3851%2C20.4491-46.5393%2C45.8342-46.5393s45.8342%2C20.4491%2C45.8342%2C45.8342%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22k%22%20d%3D%22m222.1161%2C204.5973c0-1.4103%2C0-2.1154-.7051-3.5257-4.936-8.4617-28.2056-44.4239-78.9758-44.4239s-74.7449%2C35.9622-78.9758%2C44.4239c-.7051.7051-.7051%2C2.1154-.7051%2C3.5257v14.1028c0%2C4.2308%2C2.8206%2C7.0514%2C7.0514%2C7.0514h145.9642c4.2308%2C0%2C7.0514-2.8206%2C7.0514-7.0514v-14.1028h-.7052Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="Overzicht van alle inloggegevens" alt="Cirkel met daarin een poppetje">
+    <p>Inloggegevens</p>
+</a>
+<a href="https://help.antagonist.nl/hc/nl/sections/8523766444945-E-mailprogramma-instellen" class="ap-btn" title="E-mail instellen" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22b%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cpath%20id%3D%22g%22%20d%3D%22m245.935%2C156.6518c.6781-4.7471%2C1.3563-9.4941%2C1.3563-14.9193s-.6781-10.1722-1.3563-14.9193l30.5167-21.7008c2.7126-2.0344%2C4.0689-6.1033%2C2.0344-9.4941l-29.8386-50.1831c-2.0344-3.3907-5.4252-4.747-8.8159-2.7126l-33.9075%2C15.5975c-8.1378-6.1033-16.2756-10.8504-25.7697-14.9193l-3.3908-37.2983C176.0856%2C2.7117%2C173.373-.0009%2C169.9823-.0009h-58.3209c-3.3907%2C0-6.7815%2C2.7126-6.7815%2C6.1034l-3.3907%2C37.2982c-9.4941%2C4.0689-18.31%2C8.816-25.7697%2C14.9193l-33.9075-15.5975c-3.3907-1.3563-7.4597%2C0-8.816%2C2.7126L3.8355%2C95.6183c-2.0344%2C3.3907-.6781%2C7.4597%2C2.0345%2C9.4941l30.5167%2C21.7008c-.6782%2C4.7471-1.3563%2C9.4941-1.3563%2C14.9193s.6782%2C10.1722%2C1.3563%2C14.9193l-31.873%2C21.7008c-2.7126%2C2.0344-4.0689%2C6.1033-2.0344%2C9.4941l29.1604%2C50.1831c2.0345%2C3.3907%2C5.4252%2C4.7471%2C8.816%2C2.7126l33.9075-15.5974c8.1378%2C6.1034%2C16.2756%2C10.8504%2C25.7697%2C14.9193l3.3907%2C37.2982c.6782%2C3.3907%2C3.3907%2C6.1034%2C6.7815%2C6.1034h58.3209c3.3907%2C0%2C6.7815-2.7126%2C6.7815-6.1034l3.3907-37.2982c9.4941-4.0689%2C18.3101-8.8159%2C25.7697-14.9193l33.9075%2C15.5974c3.3907%2C1.3563%2C7.4596%2C0%2C8.8159-2.7126l29.1604-50.1831c2.0344-3.3907.6781-7.4597-2.0344-9.4941l-28.4823-21.7008Zm-105.7914%2C52.8957c-37.2982%2C0-67.815-30.5167-67.815-67.815s30.5167-67.815%2C67.815-67.815%2C67.815%2C30.5167%2C67.815%2C67.815-30.5167%2C67.815-67.815%2C67.815Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22h%22%20d%3D%22m140.1437%2C60.3545c-44.7579%2C0-81.378%2C36.6201-81.378%2C81.378s36.6201%2C81.378%2C81.378%2C81.378%2C81.378-36.6201%2C81.378-81.378-36.6201-81.378-81.378-81.378Zm0%2C115.2855c-18.9882%2C0-33.9075-14.9193-33.9075-33.9075s14.9193-33.9075%2C33.9075-33.9075%2C33.9075%2C14.9193%2C33.9075%2C33.9075-14.9193%2C33.9075-33.9075%2C33.9075Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="E-mail instellen" alt="Tandwiel">
+    <p>E-mail instellen</p>
+</a>
+<a href="https://help.antagonist.nl/hc/nl/categories/8523685763217-Alles-over-SSL" class="ap-btn" title="Alles over gratis SSL" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22b%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cpath%20id%3D%22g%22%20d%3D%22m141.8854-.0006C102.9088-.0006%2C71.0188%2C31.8894%2C71.0188%2C70.8661v28.3467h28.3467v-28.3467c0-23.386%2C19.134-42.52%2C42.52-42.52s42.52%2C19.134%2C42.52%2C42.52v28.3467h28.3467v-28.3467C212.7521%2C31.8894%2C180.8621-.0006%2C141.8854-.0006Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22h%22%20d%3D%22m226.9254%2C283.4661H56.8454c-15.5907%2C0-28.3467-12.756-28.3467-28.3467v-127.56c0-15.5907%2C12.756-28.3467%2C28.3467-28.3467h170.08c15.5907%2C0%2C28.3467%2C12.756%2C28.3467%2C28.3467v127.56c0%2C15.5907-12.756%2C28.3467-28.3467%2C28.3467Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="Alles over gratis SSL" alt="Hangslot">
+    <p>Gratis SSL</p>
+</a>
+<a href="https://mail.antagonist.nl" class="ap-btn" title="Webmail van Antagonist" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22utf-8%22%3F%3E%0A%3C%21--%20Generator%3A%20Adobe%20Illustrator%2027.8.1%2C%20SVG%20Export%20Plug-In%20.%20SVG%20Version%3A%206.00%20Build%200%29%20%20--%3E%0A%3Csvg%20version%3D%221.1%22%20id%3D%22Layer_1%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%20x%3D%220px%22%20y%3D%220px%22%0A%09%20viewBox%3D%220%200%20283.5%20283.5%22%20style%3D%22enable-background%3Anew%200%200%20283.5%20283.5%3B%22%20xml%3Aspace%3D%22preserve%22%3E%0A%3Cstyle%20type%3D%22text/css%22%3E%0A%09.st0%7Bfill%3A%23335CA8%3B%7D%0A%3C/style%3E%0A%3Cg%3E%0A%09%3Cpath%20class%3D%22st0%22%20d%3D%22M141%2C1.4C63.4%2C1.4%2C0%2C64.8%2C0%2C142.4c0%2C77.6%2C63.4%2C141%2C141%2C141h80.5v-40.6H141c-55.6%2C0-101.1-45.6-101.1-101.1%0A%09%09S85.5%2C41.3%2C141%2C41.3c55.6%2C0%2C101.1%2C45.6%2C101.1%2C101.1c0%2C11.4-9.3%2C19.9-19.9%2C19.9s-19.9-9.3-19.9-19.9c0-33.5-27.1-60.5-60.5-60.5%0A%09%09c-33.5%2C0-60.5%2C27.1-60.5%2C60.5c0%2C33.5%2C27.1%2C60.5%2C60.5%2C60.5c15.7%2C0%2C29.9-6.4%2C40.6-15.7c10.7%2C10%2C24.9%2C15.7%2C40.6%2C15.7%0A%09%09c33.5%2C0%2C60.5-27.1%2C60.5-60.5C282%2C64.8%2C218.7%2C1.4%2C141%2C1.4L141%2C1.4z%20M141%2C162.4c-11.4%2C0-19.9-9.3-19.9-19.9%0A%09%09c0-10.7%2C9.3-19.9%2C19.9-19.9s19.9%2C9.3%2C19.9%2C19.9C161%2C153.1%2C152.4%2C162.4%2C141%2C162.4z%22/%3E%0A%3C/g%3E%0A%3C/svg%3E%0A" title="Webmail van Antagonist" alt="Apenstaartje">
+    <p>Webmail</p>
+</a>
+<a href="https://mijn.antagonist.nl" class="ap-btn" title="Mijn Antagonist" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22b%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cg%20id%3D%22g%22%3E%3Ccircle%20id%3D%22h%22%20cx%3D%22141.73%22%20cy%3D%22141.734%22%20r%3D%22141.7333%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cg%20id%3D%22i%22%3E%3Cpath%20id%3D%22j%22%20d%3D%22m187.5642%2C88.249c0%2C25.3851-21.1542%2C45.8342-46.5393%2C45.8342-23.9748%2C0-45.129-21.1542-45.129-45.129%2C0-25.3851%2C20.4491-46.5393%2C45.8342-46.5393s45.8342%2C20.4491%2C45.8342%2C45.8342%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22k%22%20d%3D%22m222.1161%2C204.5973c0-1.4103%2C0-2.1154-.7051-3.5257-4.936-8.4617-28.2056-44.4239-78.9758-44.4239s-74.7449%2C35.9622-78.9758%2C44.4239c-.7051.7051-.7051%2C2.1154-.7051%2C3.5257v14.1028c0%2C4.2308%2C2.8206%2C7.0514%2C7.0514%2C7.0514h145.9642c4.2308%2C0%2C7.0514-2.8206%2C7.0514-7.0514v-14.1028h-.7052Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="Mijn Antagonist" alt="Cirkel met daarin een poppetje">
+    <p>Mijn Antagonist</p>
+</a>
+<a href="https://www.antagonist.nl/blog/" class="ap-btn" title="Blog van Antagonist" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cg%20id%3D%22b%22%3E%3Cg%20id%3D%22c%22%3E%3Cg%20id%3D%22d%22%3E%3Cg%20id%3D%22e%22%3E%3Cg%20id%3D%22f%22%3E%3Cpath%20id%3D%22g%22%20d%3D%22m240.3554%2C96.9153c0-57.457-49.2488-102.9748-108.1982-96.2591C87.3855%2C5.8795%2C51.5682%2C41.6969%2C47.091%2C86.4685c-3.731%2C34.325%2C10.4467%2C64.9189%2C34.325%2C84.32%2C10.4467%2C8.9543%2C17.1625%2C21.6397%2C17.1625%2C35.8173v2.2386h89.5433v-.7462c0-13.4315%2C5.9696-26.863%2C16.4163-35.8173%2C21.6397-17.9087%2C35.8173-44.7717%2C35.8173-75.3657h0Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22h%22%20d%3D%22m192.5989%2C83.4838l-22.3858-14.9239c-2.2386-1.4924-5.9696-1.4924-8.2081%2C0l-18.6549%2C11.9391-17.9087-11.9391c-2.2386-1.4924-5.9696-1.4924-8.2081%2C0l-22.3858%2C14.9239c-1.4924%2C1.4924-2.9848%2C2.9848-2.9848%2C5.2234s0%2C4.4772%2C1.4924%2C5.9696l28.3554%2C35.0711v79.0966h14.9239v-82.0814c0-1.4924-.7462-2.9848-1.4924-4.4772l-24.6244-30.594%2C11.1929-7.4619%2C17.9087%2C11.9391c2.2386%2C1.4924%2C5.9696%2C1.4924%2C8.2081%2C0l17.9087-11.9391%2C11.1929%2C7.4619-24.6244%2C30.594c-.7462%2C1.4924-1.4924%2C2.9848-1.4924%2C4.4772v82.0814h14.9239v-79.0966l28.3554-35.0711c1.4924-1.4924%2C2.2386-3.731%2C1.4924-5.9696-.7462-2.2386-1.4924-4.4772-2.9848-5.2234Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Ccircle%20id%3D%22i%22%20cx%3D%22143.3501%22%20cy%3D%22261.0781%22%20r%3D%2222.3858%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22j%22%20d%3D%22m158.274%2C268.54h-29.8478c-16.4163%2C0-29.8478-13.4315-29.8478-29.8478v-37.3097h89.5433v37.3097c0%2C16.4163-13.4315%2C29.8478-29.8478%2C29.8478Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3Cg%20id%3D%22k%22%3E%3Cpath%20id%3D%22l%22%20d%3D%22m188.1218%2C238.6922l-86.5586%2C11.9391c2.2386%2C5.2234%2C6.7157%2C10.4467%2C11.9391%2C13.4315l70.1423-9.7005c2.9848-4.4772%2C4.4772-9.7005%2C4.4772-15.6701Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20id%3D%22m%22%20d%3D%22m188.1218%2C208.8444l-89.5433%2C12.6853v14.9239l89.5433-12.6853v-14.9239Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E" title="Nieuws en tips" alt="Gloeilamp">
+    <p>Nieuws en tips</p>
+</a>
+<a href="https://help.antagonist.nl/hc/nl" class="ap-btn" title="Handleidingen en ondersteuning" target="_blank">
+    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Ccircle%20cx%3D%22141.7303%22%20cy%3D%22141.7305%22%20r%3D%22141.7321%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3Cpath%20d%3D%22m121.4829%2C180.056c0-12.2931%2C1.4463-22.4168%2C4.3387-29.648s8.6775-14.4625%2C16.6318-21.6937c7.9544-7.2312%2C13.7393-13.0162%2C15.9087-17.3549%2C2.8925-4.3387%2C4.3387-9.4006%2C4.3387-14.4625%2C0-15.1856-7.2312-22.4168-20.9706-22.4168-6.5081%2C0-12.2931%2C2.1694-15.9087%2C5.785-4.3387%2C4.3387-5.785%2C9.4006-6.5081%2C16.6318h-39.0487c0-16.6318%2C5.785-30.3712%2C16.6318-39.7718%2C10.8468-9.4006%2C26.0324-14.4625%2C44.8336-14.4625s33.9868%2C4.3387%2C44.1105%2C13.7393c10.1237%2C9.4006%2C15.9087%2C21.6937%2C15.9087%2C38.3255%2C0%2C7.2312-1.4463%2C14.4625-5.0619%2C21.6937-3.6156%2C6.5081-9.4006%2C14.4625-18.0781%2C22.4168l-10.1237%2C10.1237c-6.5081%2C6.5081-10.8468%2C13.7393-11.57%2C23.1399l-.7231%2C7.9544h-34.7099Zm-3.6156%2C40.4949c0-5.785%2C2.1694-10.8468%2C5.785-14.4625%2C4.3387-3.6156%2C9.4006-5.785%2C15.9087-5.785s11.57%2C2.1694%2C15.9087%2C5.785c4.3387%2C3.6156%2C5.785%2C8.6775%2C5.785%2C14.4625s-2.1694%2C10.8468-5.785%2C14.4625c-4.3387%2C3.6156-9.4006%2C5.785-15.9087%2C5.785s-11.57-2.1694-15.9087-5.785c-3.6156-3.6156-5.785-8.6775-5.785-14.4625Z%22%20fill%3D%22%23fff%22%20stroke-width%3D%220%22/%3E%3C/svg%3E" title="Handleidingen en ondersteuning" alt="Cirkel met daarin een vraagteken">
+    <p>Support</p>
+</a>
+
+                </div>
+                <div class="col-xl-2 col-1 d-none d-lg-block">
+                    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cpath%20d%3D%22m247.4867%2C123.1497L130.3292%2C7.529c-10.1745-10.0395-27.2408-10.0395-37.4152%2C0-10.5007%2C10.3635-10.5007%2C26.8807%2C0%2C37.2442l98.127%2C96.8378-98.127%2C96.8355c-10.5007%2C10.3635-10.5007%2C26.8807%2C0%2C37.2443%2C5.2515%2C5.1818%2C12.1432%2C7.7738%2C18.7065%2C7.7738s13.455-2.592%2C18.7065-7.7738l117.1597-115.6208c10.1745-10.0395%2C10.1745-26.8807%2C0-36.9202Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/svg%3E" class="ap-chevron" id="right" alt="Cirkel met een pijl naar rechts">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col d-lg-none pt-2 pb-4">
+                    <img src="data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Csvg%20id%3D%22a%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22283.4646%22%20height%3D%22283.4646%22%20viewBox%3D%220%200%20283.4646%20283.4646%22%3E%3Cpath%20d%3D%22m123.1494%2C222.1407L7.5287%2C104.981c-10.0395-10.1745-10.0395-27.2385%2C0-37.413%2C10.3635-10.5007%2C26.8807-10.5007%2C37.2442%2C0l96.8378%2C98.127%2C96.8355-98.127c10.3635-10.5007%2C26.8807-10.5007%2C37.2443%2C0%2C5.1818%2C5.2515%2C7.7738%2C12.1432%2C7.7738%2C18.7065s-2.592%2C13.455-7.7738%2C18.7065l-115.6185%2C117.1597c-10.0395%2C10.1745-26.8807%2C10.1745-36.9203%2C0h-.0022Z%22%20fill%3D%22%23335ca8%22%20stroke-width%3D%220%22/%3E%3C/svg%3E" class="ap-foldout" id="foldout" alt="Cirkel met een pijl naar beneden">
+                </div>
+            </div>
+
+        </div>
+    </body>
+
+</html>
